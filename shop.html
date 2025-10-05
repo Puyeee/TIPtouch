@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - School Supplies Superstore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between">
+                <div class="flex space-x-7">
+                    <div>
+                        <a href="#" class="flex items-center py-4 px-2">
+                            <i data-feather="book-open" class="h-8 w-8 text-indigo-600 mr-2"></i>
+                            <span class="font-semibold text-gray-900 text-lg">SchoolSupplies</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-3">
+                    <a href="index.html" class="py-4 px-2 text-gray-500 font-semibold hover:text-indigo-600 transition duration-300">Home</a>
+                    <a href="shop.html" class="py-4 px-2 text-indigo-600 border-b-4 border-indigo-600 font-semibold">Shop</a>
+                    <a href="cart.html" class="py-4 px-2 text-gray-500 font-semibold hover:text-indigo-600 transition duration-300">
+                        <i data-feather="shopping-cart" class="inline mr-1"></i> Cart
+                        <span id="cart-count" class="ml-1 bg-indigo-600 text-white text-xs px-2 py-1 rounded-full">0</span>
+                    </a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button class="outline-none mobile-menu-button">
+                        <i data-feather="menu" class="h-6 w-6 text-gray-500"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shop Header -->
+    <div class="bg-indigo-700 text-white py-12 px-4">
+        <div class="container mx-auto text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">School Supplies Shop</h1>
+            <p class="text-xl">Everything you need for the academic year</p>
+        </div>
+    </div>
+
+    <!-- Shop Content -->
+    <section class="py-12 px-4">
+        <div class="container mx-auto">
+            <!-- Categories Navigation -->
+            <div class="flex flex-wrap justify-center mb-8 gap-2">
+                <a href="#stationery" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full font-medium hover:bg-indigo-200 transition duration-300">Stationery</a>
+                <a href="#notebooks" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full font-medium hover:bg-indigo-200 transition duration-300">Notebooks</a>
+                <a href="#art" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full font-medium hover:bg-indigo-200 transition duration-300">Art Supplies</a>
+                <a href="#math" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full font-medium hover:bg-indigo-200 transition duration-300">Math Tools</a>
+                <a href="#backpacks" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full font-medium hover:bg-indigo-200 transition duration-300">Backpacks</a>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="relative w-full md:w-1/3">
+                    <input type="text" placeholder="Search products..." class="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <i data-feather="search" class="absolute left-3 top-2.5 text-gray-400"></i>
+                </div>
+                <div class="w-full md:w-auto flex gap-2">
+                    <select class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option>Sort by: Price</option>
+                        <option>Low to High</option>
+                        <option>High to Low</option>
+                    </select>
+                    <select class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option>Filter by</option>
+                        <option>Under $5</option>
+                        <option>$5 - $10</option>
+                        <option>Over $10</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Stationery Section -->
+            <div id="stationery" class="mb-16">
+                <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">Stationery</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Product 1 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/stationery/640x360/2" alt="Blue Pens" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Blue Ballpoint Pens (Pack of 10)</h3>
+                            <p class="text-gray-600 text-sm mb-2">Smooth writing 0.7mm tip</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$4.99</span>
+                                <button onclick="addToCart('Blue Pens', 4.99, 'http://static.photos/stationery/640x360/2')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/stationery/640x360/3" alt="Mechanical Pencils" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Mechanical Pencils (Pack of 5)</h3>
+                            <p class="text-gray-600 text-sm mb-2">0.5mm with eraser and lead</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$3.49</span>
+                                <button onclick="addToCart('Mechanical Pencils', 3.49, 'http://static.photos/stationery/640x360/3')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/stationery/640x360/4" alt="Highlighters" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Pastel Highlighters (Set of 4)</h3>
+                            <p class="text-gray-600 text-sm mb-2">Chisel tip, no bleed</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$5.99</span>
+                                <button onclick="addToCart('Pastel Highlighters', 5.99, 'http://static.photos/stationery/640x360/4')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 4 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/stationery/640x360/5" alt="Erasers" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Premium Erasers (Pack of 3)</h3>
+                            <p class="text-gray-600 text-sm mb-2">Soft, non-abrasive material</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$2.99</span>
+                                <button onclick="addToCart('Premium Erasers', 2.99, 'http://static.photos/stationery/640x360/5')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notebooks Section -->
+            <div id="notebooks" class="mb-16">
+                <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">Notebooks</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Product 1 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/notebooks/640x360/2" alt="Spiral Notebook" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">College Ruled Notebook</h3>
+                            <p class="text-gray-600 text-sm mb-2">200 pages, 8.5x11 inches</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$3.99</span>
+                                <button onclick="addToCart('College Notebook', 3.99, 'http://static.photos/notebooks/640x360/2')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/notebooks/640x360/3" alt="Composition Book" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Marble Composition Book</h3>
+                            <p class="text-gray-600 text-sm mb-2">100 sheets, wide ruled</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$2.49</span>
+                                <button onclick="addToCart('Composition Book', 2.49, 'http://static.photos/notebooks/640x360/3')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/notebooks/640x360/4" alt="Graph Paper" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Graph Paper Notebook</h3>
+                            <p class="text-gray-600 text-sm mb-2">120 pages, 5x5 grid</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$4.29</span>
+                                <button onclick="addToCart('Graph Notebook', 4.29, 'http://static.photos/notebooks/640x360/4')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 4 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/notebooks/640x360/5" alt="Sticky Notes" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Sticky Notes (6 Pads)</h3>
+                            <p class="text-gray-600 text-sm mb-2">Assorted colors, 3x3 inches</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$5.49</span>
+                                <button onclick="addToCart('Sticky Notes', 5.49, 'http://static.photos/notebooks/640x360/5')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Art Supplies Section -->
+            <div id="art" class="mb-16">
+                <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">Art Supplies</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Product 1 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/art/640x360/2" alt="Colored Pencils" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Colored Pencils (24 Pack)</h3>
+                            <p class="text-gray-600 text-sm mb-2">Vibrant colors, break-resistant</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$7.99</span>
+                                <button onclick="addToCart('Colored Pencils', 7.99, 'http://static.photos/art/640x360/2')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/art/640x360/3" alt="Watercolor Paint" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Watercolor Paint Set</h3>
+                            <p class="text-gray-600 text-sm mb-2">12 colors with brush</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$9.99</span>
+                                <button onclick="addToCart('Watercolor Set', 9.99, 'http://static.photos/art/640x360/3')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/art/640x360/4" alt="Sketch Pad" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Sketch Pad (50 Sheets)</h3>
+                            <p class="text-gray-600 text-sm mb-2">Heavyweight paper, 9x12 inches</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$6.49</span>
+                                <button onclick="addToCart('Sketch Pad', 6.49, 'http://static.photos/art/640x360/4')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 4 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/art/640x360/5" alt="Markers" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Fine Tip Markers (12 Pack)</h3>
+                            <p class="text-gray-600 text-sm mb-2">Dual tip, non-toxic</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$8.99</span>
+                                <button onclick="addToCart('Fine Tip Markers', 8.99, 'http://static.photos/art/640x360/5')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Math Tools Section -->
+            <div id="math" class="mb-16">
+                <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">Math Tools</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Product 1 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/math/640x360/1" alt="Scientific Calculator" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Scientific Calculator</h3>
+                            <p class="text-gray-600 text-sm mb-2">300+ functions, solar powered</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$12.99</span>
+                                <button onclick="addToCart('Scientific Calculator', 12.99, 'http://static.photos/math/640x360/1')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/math/640x360/2" alt="Geometry Set" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Geometry Set</h3>
+                            <p class="text-gray-600 text-sm mb-2">Compass, protractor, rulers</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$5.99</span>
+                                <button onclick="addToCart('Geometry Set', 5.99, 'http://static.photos/math/640x360/2')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/math/640x360/3" alt="Graphing Paper" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Graphing Paper Pad</h3>
+                            <p class="text-gray-600 text-sm mb-2">50 sheets, 1cm grid</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$4.29</span>
+                                <button onclick="addToCart('Graphing Paper', 4.29, 'http://static.photos/math/640x360/3')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 4 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/math/640x360/4" alt="Math Flashcards" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Math Flashcards (100)</h3>
+                            <p class="text-gray-600 text-sm mb-2">Addition, subtraction, multiplication</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$6.49</span>
+                                <button onclick="addToCart('Math Flashcards', 6.49, 'http://static.photos/math/640x360/4')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backpacks Section -->
+            <div id="backpacks">
+                <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">Backpacks</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Product 1 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/backpacks/640x360/1" alt="Classic Backpack" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Classic School Backpack</h3>
+                            <p class="text-gray-600 text-sm mb-2">Multiple compartments, padded straps</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$24.99</span>
+                                <button onclick="addToCart('Classic Backpack', 24.99, 'http://static.photos/backpacks/640x360/1')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/backpacks/640x360/2" alt="Laptop Backpack" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Laptop Backpack</h3>
+                            <p class="text-gray-600 text-sm mb-2">Fits 15" laptop, water resistant</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$29.99</span>
+                                <button onclick="addToCart('Laptop Backpack', 29.99, 'http://static.photos/backpacks/640x360/2')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/backpacks/640x360/3" alt="Rolling Backpack" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Rolling Backpack</h3>
+                            <p class="text-gray-600 text-sm mb-2">Telescoping handle, durable wheels</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$34.99</span>
+                                <button onclick="addToCart('Rolling Backpack', 34.99, 'http://static.photos/backpacks/640x360/3')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 4 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition duration-300">
+                        <img src="http://static.photos/backpacks/640x360/4" alt="Drawstring Bag" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">Drawstring Sports Bag</h3>
+                            <p class="text-gray-600 text-sm mb-2">Lightweight, washable material</p>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">$12.99</span>
+                                <button onclick="addToCart('Drawstring Bag', 12.99, 'http://static.photos/backpacks/640x360/4')" class="bg-indigo-600 text-white px-3 py-1 rounded-full hover:bg-indigo-700 transition duration-300">
+                                    <i data-feather="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <div class="bg-indigo-700 text-white py-12 px-4 text-center">
+        <div class="container mx-auto">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">Ready to check out?</h2>
+            <p class="text-xl mb-6">Review your cart and complete your order</p>
+            <a href="cart.html" class="bg-white text-indigo-700 hover:bg-gray-100 py-3 px-8 rounded-full font-bold text-lg transition duration-300 inline-block">View Cart</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">SchoolSupplies</h3>
+                    <p class="text-gray-400">Your one-stop shop for all school essentials.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="shop.html" class="text-gray-400 hover:text-white transition duration-300">All Products</a></li>
+                        <li><a href="shop.html#stationery" class="text-gray-400 hover:text-white transition duration-300">Stationery</a></li>
+                        <li><a href="shop.html#notebooks" class="text-gray-400 hover:text-white transition duration-300">Notebooks</a></li>
+                        <li><a href="shop.html#art" class="text-gray-400 hover:text-white transition duration-300">Art Supplies</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">FAQs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Shipping Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i data-feather="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i data-feather="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i data-feather="instagram" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2023 SchoolSupplies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        feather.replace();
+        
+        // Cart functionality
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        function addToCart(name, price, image) {
+            const item = { name, price, image, quantity: 1 };
+            const existingItem = cart.find(i => i.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push(item);
+            }
+            
+            updateCartCount();
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Show added notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-4 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg animate-bounce';
+            notification.textContent = `${name} added to cart!`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 2000);
+        }
+        
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+        
+        // Initialize cart count
+        updateCartCount();
+    </script>
+</body>
+</html>
